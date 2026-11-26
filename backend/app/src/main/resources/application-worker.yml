@@ -1,0 +1,7 @@
+# The worker serves no application traffic; only the actuator listens, on its own port.
+server:
+  port: -1
+
+management:
+  server:
+    port: 8081
