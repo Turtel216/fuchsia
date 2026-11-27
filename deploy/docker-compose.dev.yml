@@ -1,0 +1,22 @@
+# Backing services for local development (see `make dev`).
+name: fuchsia-dev
+
+services:
+  postgres:
+    image: postgres:18.7
+    environment:
+      POSTGRES_DB: fuchsia
+      POSTGRES_USER: fuchsia
+      POSTGRES_PASSWORD: fuchsia
+    ports:
+      - "127.0.0.1:${FUCHSIA_DEV_DB_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "--username=fuchsia", "--dbname=fuchsia"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  pgdata:

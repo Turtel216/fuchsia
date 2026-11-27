@@ -3,7 +3,7 @@ PNPM   := pnpm -C frontend
 
 .DEFAULT_GOAL := help
 
-.PHONY: help install build test lint format clean
+.PHONY: help install dev down build test lint format clean
 
 help:
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "  %-10s %s\n", $$1, $$2}'
@@ -13,6 +13,12 @@ install: frontend/node_modules ## Install frontend dependencies from the lockfil
 frontend/node_modules: frontend/package.json frontend/pnpm-lock.yaml
 	$(PNPM) install --frozen-lockfile
 	@touch $@
+
+dev: install ## Run PostgreSQL, API, worker and web app locally (Ctrl-C to stop)
+	scripts/dev.sh
+
+down: ## Stop the local PostgreSQL (data is kept)
+	docker compose -f deploy/docker-compose.dev.yml down
 
 build: install ## Compile, check and package backend and frontend
 	$(GRADLE) build
