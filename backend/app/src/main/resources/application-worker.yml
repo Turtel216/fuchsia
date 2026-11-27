@@ -5,3 +5,8 @@ server:
 management:
   server:
     port: 8081
+
+fuchsia:
+  database:
+    migrations:
+      mode: await

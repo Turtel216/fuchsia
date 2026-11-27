@@ -1,0 +1,5 @@
+# Started by make dev 
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:${FUCHSIA_DEV_DB_PORT:5432}/fuchsia
+    password: fuchsia

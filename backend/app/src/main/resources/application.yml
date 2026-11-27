@@ -4,6 +4,13 @@ spring:
   threads:
     virtual:
       enabled: true
+  # Secrets e.g. db_password are read from files mounted under /run/secrets.
+  config:
+    import: optional:configtree:/run/secrets/
+  datasource:
+    url: jdbc:postgresql://postgres:5432/fuchsia
+    username: fuchsia
+    password: ${db_password}
 
 management:
   endpoints:
