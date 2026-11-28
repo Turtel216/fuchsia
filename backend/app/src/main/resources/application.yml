@@ -12,6 +12,12 @@ spring:
     username: fuchsia
     password: ${db_password}
 
+springdoc:
+  api-docs:
+    version: openapi_3_1
+  paths-to-match: /api/v1/**
+  writer-with-order-by-keys: true
+
 management:
   endpoints:
     web:

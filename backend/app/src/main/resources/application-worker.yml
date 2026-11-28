@@ -6,6 +6,10 @@ management:
   server:
     port: 8081
 
+springdoc:
+  api-docs:
+    enabled: false
+
 fuchsia:
   database:
     migrations:

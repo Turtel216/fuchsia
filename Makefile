@@ -3,7 +3,7 @@ PNPM   := pnpm -C frontend
 
 .DEFAULT_GOAL := help
 
-.PHONY: help install dev down build test lint format clean
+.PHONY: help install dev down build test lint format api-gen clean
 
 help:
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "  %-10s %s\n", $$1, $$2}'
@@ -37,6 +37,10 @@ lint: install ## Static analysis and formatting checks
 format: install ## Apply code formatting
 	$(GRADLE) spotlessApply
 	$(PNPM) format
+
+api-gen: install ## Regenerate openapi.yaml from the backend and the TypeScript client from it
+	$(GRADLE) :app:updateOpenApi
+	$(PNPM) api:gen
 
 clean: ## Remove build outputs
 	$(GRADLE) clean

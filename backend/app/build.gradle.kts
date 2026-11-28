@@ -23,6 +23,7 @@ dependencies {
     implementation(libs.spring.boot.starter.jdbc)
     implementation(libs.spring.boot.starter.flyway)
     implementation(libs.spring.modulith.starter.core)
+    implementation(libs.springdoc.openapi.webmvc.api)
     runtimeOnly(libs.flyway.database.postgresql)
     runtimeOnly(libs.postgresql)
 
@@ -45,4 +46,25 @@ tasks.register<BootRun>("bootRunWorker") {
     mainClass = springBoot.mainClass
     classpath = sourceSets.main.get().runtimeClasspath
     args("--spring.profiles.active=worker,dev")
+}
+
+// The OpenAPI specification is generated from the running application and committed, so API changes show up in
+// review. The test suite fails when the committed file is stale; updateOpenApi regenerates it.
+val openApiSpecification: File = rootProject.file("openapi/openapi.yaml")
+val openApiContractTest = "app.fuchsia.shared.openapi.OpenApiContractTests"
+
+tasks.test {
+    inputs.files(openApiSpecification).withPropertyName("openApiSpecification")
+    systemProperty("fuchsia.openapi.specification", openApiSpecification.absolutePath)
+}
+
+tasks.register<Test>("updateOpenApi") {
+    description = "Regenerates the committed OpenAPI specification."
+    group = "documentation"
+    testClassesDirs = sourceSets.test.get().output.classesDirs
+    classpath = sourceSets.test.get().runtimeClasspath
+    filter { includeTestsMatching(openApiContractTest) }
+    systemProperty("fuchsia.openapi.specification", openApiSpecification.absolutePath)
+    systemProperty("fuchsia.openapi.update", "true")
+    outputs.upToDateWhen { false }
 }
