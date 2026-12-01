@@ -43,8 +43,8 @@ class AwaitingMigrationStrategyTests {
         var strategy = new AwaitingMigrationStrategy(Duration.ofMillis(200), POLL_INTERVAL, Clock.systemUTC());
 
         assertThatIllegalStateException()
-                .isThrownBy(() -> strategy.migrate(database.flyway()))
-                .withMessageContaining("[V001]");
+            .isThrownBy(() -> strategy.migrate(database.flyway()))
+            .withMessageContaining("waiting for migrations [V001");
         assertThat(database.flyway().info().pending()).isNotEmpty();
     }
 }

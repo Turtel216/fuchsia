@@ -17,7 +17,7 @@ class FuchsiaApplicationTests {
 
         try (var context = start("api", database, "--server.port=0")) {
             assertThat(localPort(context, "local.server.port"))
-                    .hasValueSatisfying(port -> assertThat(port).isPositive());
+                .hasValueSatisfying(port -> assertThat(port).isPositive());
             assertThat(database.flyway().info().pending()).isEmpty();
         }
     }
