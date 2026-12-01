@@ -21,8 +21,8 @@ import org.junit.jupiter.api.Test;
 class OpenApiContractTests {
 
     private static final Path SPECIFICATION = Path.of(Objects.requireNonNull(
-        System.getProperty("fuchsia.openapi.specification"),
-        "System property fuchsia.openapi.specification must point at the committed openapi.yaml"));
+            System.getProperty("fuchsia.openapi.specification"),
+            "System property fuchsia.openapi.specification must point at the committed openapi.yaml"));
 
     @Test
     void committedSpecificationMatchesTheApplication() throws IOException, InterruptedException {
@@ -35,17 +35,17 @@ class OpenApiContractTests {
         }
 
         assertThat(SPECIFICATION)
-            .as("%s is out of date; regenerate it with ./gradlew :app:updateOpenApi", SPECIFICATION)
-            .exists()
-            .hasContent(generated);
+                .as("%s is out of date; regenerate it with ./gradlew :app:updateOpenApi", SPECIFICATION)
+                .exists()
+                .hasContent(generated);
     }
 
     private static String generateSpecification() throws IOException, InterruptedException {
         try (var context = TestApplication.start("api", TestDatabase.create(), "--server.port=0");
-             var http = HttpClient.newHttpClient()) {
+                var http = HttpClient.newHttpClient()) {
             var port = context.getEnvironment().getRequiredProperty("local.server.port");
             var request = HttpRequest.newBuilder(URI.create("http://localhost:%s/v3/api-docs.yaml".formatted(port)))
-                .build();
+                    .build();
             var response = http.send(request, BodyHandlers.ofString());
             assertThat(response.statusCode()).as("GET %s", request.uri()).isEqualTo(200);
             return response.body();

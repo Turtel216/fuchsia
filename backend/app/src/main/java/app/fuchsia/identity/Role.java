@@ -8,7 +8,7 @@ public enum Role {
     ADMIN,
     MEMBER;
 
-    public GrantedAuthority authrority() {
+    public GrantedAuthority authority() {
         return new SimpleGrantedAuthority("ROLE_" + name());
     }
 }

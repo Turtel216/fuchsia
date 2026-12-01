@@ -1,11 +1,10 @@
 package app.fuchsia.identity.domain;
 
 import app.fuchsia.identity.Role;
-import org.springframework.data.jdbc.repository.query.Query;
-import org.springframework.data.repository.Repository;
-
 import java.util.Optional;
 import java.util.UUID;
+import org.springframework.data.jdbc.repository.query.Query;
+import org.springframework.data.repository.Repository;
 
 public interface UserRepository extends Repository<User, UUID> {
     User save(User user);

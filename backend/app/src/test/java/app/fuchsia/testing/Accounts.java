@@ -31,15 +31,14 @@ public class Accounts {
         var user = create(username, password, role);
 
         return users.save(new User(
-            user.id(),
-            user.username(),
-            user.passwordHash(),
-            user.role(),
-            User.Status.DISABLED,
-            user.createdAt(),
-            clock.instant(),
-            user.version()
-        ));
+                user.id(),
+                user.username(),
+                user.passwordHash(),
+                user.role(),
+                User.Status.DISABLED,
+                user.createdAt(),
+                clock.instant(),
+                user.version()));
     }
 
     public void deleteAll() {
