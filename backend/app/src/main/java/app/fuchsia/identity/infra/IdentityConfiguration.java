@@ -38,8 +38,8 @@ class IdentityConfiguration {
     PasswordPolicy passwordPolicy() {
         try (var reader = new BufferedReader(new InputStreamReader(BREACHED_PASSWORDS.getInputStream(), UTF_8))) {
             return new PasswordPolicy(reader.lines()
-                .filter(line -> !line.isBlank() && !line.startsWith("#"))
-                .toList());
+                    .filter(line -> !line.isBlank() && !line.startsWith("#"))
+                    .toList());
         } catch (IOException e) {
             throw new UncheckedIOException("Could not read " + BREACHED_PASSWORDS, e);
         }
