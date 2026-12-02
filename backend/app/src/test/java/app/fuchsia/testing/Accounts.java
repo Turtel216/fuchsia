@@ -46,6 +46,6 @@ public class Accounts {
     }
 
     public long countSessions() {
-        return jdbc.sql("SELECT count(*) FROM spring_seesion").query(Long.class).single();
+        return jdbc.sql("SELECT count(*) FROM spring_session").query(Long.class).single();
     }
 }

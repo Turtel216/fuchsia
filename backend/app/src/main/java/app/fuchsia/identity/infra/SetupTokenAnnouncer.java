@@ -31,8 +31,8 @@ class SetupTokenAnnouncer {
     void announce() {
         if (setup.isRequired()) {
             log.warn(
-                "This install has no owner yet. Open /setup in the web app and enter this one-time setup token: {}",
-                token.value());
+                    "This install has no owner yet. Open /setup in the web app and enter this one-time setup token: {}",
+                    token.value());
         }
     }
 }

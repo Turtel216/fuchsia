@@ -20,10 +20,10 @@ class SecurityProblemAdvice {
     @ExceptionHandler(BadCredentialsException.class)
     ProblemDetail invalidCredentials() {
         return Problems.of(
-            HttpStatus.UNAUTHORIZED,
-            "invalid-credentials",
-            "Invalid credentials",
-            "The username or password is incorrect.");
+                HttpStatus.UNAUTHORIZED,
+                "invalid-credentials",
+                "Invalid credentials",
+                "The username or password is incorrect.");
     }
 
     @ExceptionHandler(AuthenticationException.class)
@@ -35,10 +35,10 @@ class SecurityProblemAdvice {
     @ExceptionHandler(CsrfException.class)
     ProblemDetail invalidCsrfToken() {
         return Problems.of(
-            HttpStatus.FORBIDDEN,
-            "invalid-csrf-token",
-            "Invalid CSRF token",
-            "The request did not carry a valid CSRF token.");
+                HttpStatus.FORBIDDEN,
+                "invalid-csrf-token",
+                "Invalid CSRF token",
+                "The request did not carry a valid CSRF token.");
     }
 
     @ExceptionHandler(AccessDeniedException.class)

@@ -22,7 +22,7 @@ paths:
       responses:
         "200":
           content:
-            '*/*':
+            application/json:
               schema:
                 $ref: "#/components/schemas/UserResponse"
           description: Signed in; the response sets the session cookie
@@ -52,7 +52,7 @@ paths:
       responses:
         "200":
           content:
-            '*/*':
+            application/json:
               schema:
                 $ref: "#/components/schemas/UserResponse"
           description: The signed-in user
@@ -79,7 +79,7 @@ paths:
       responses:
         "201":
           content:
-            '*/*':
+            application/json:
               schema:
                 $ref: "#/components/schemas/UserResponse"
           description: The owner account exists and this browser is signed in
@@ -105,7 +105,7 @@ paths:
       responses:
         "200":
           content:
-            '*/*':
+            application/json:
               schema:
                 $ref: "#/components/schemas/SetupStatusResponse"
           description: OK
@@ -141,7 +141,9 @@ components:
         detail:
           type: string
         errors:
-          type: array
+          type:
+          - array
+          - "null"
           items:
             $ref: "#/components/schemas/FieldViolation"
         instance:

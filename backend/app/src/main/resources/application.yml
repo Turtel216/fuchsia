@@ -4,19 +4,39 @@ spring:
   threads:
     virtual:
       enabled: true
-  # Secrets e.g. db_password are read from files mounted under /run/secrets.
   config:
     import: optional:configtree:/run/secrets/
   datasource:
     url: jdbc:postgresql://postgres:5432/fuchsia
     username: fuchsia
     password: ${db_password}
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+  session:
+    timeout: 30d
+    jdbc:
+      initialize-schema: never
+
+server:
+  servlet:
+    session:
+      cookie:
+        name: FUCHSIA_SESSION
+        http-only: true
+        secure: true
+        same-site: lax
+        path: /
 
 springdoc:
   api-docs:
     version: openapi_3_1
   paths-to-match: /api/v1/**
   writer-with-order-by-keys: true
+  default-produces-media-type: application/json
+  model-converters:
+    java-nullable-property-customizer:
+      enabled: true
 
 management:
   endpoints:
