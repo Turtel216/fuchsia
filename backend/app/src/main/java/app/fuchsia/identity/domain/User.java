@@ -1,5 +1,7 @@
-package app.fuchsia.identity;
+package app.fuchsia.identity.domain;
 
+import app.fuchsia.identity.AuthenticatedUser;
+import app.fuchsia.identity.Role;
 import java.time.Instant;
 import java.util.UUID;
 import org.springframework.data.annotation.Id;

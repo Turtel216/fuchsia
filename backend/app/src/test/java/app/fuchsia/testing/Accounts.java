@@ -1,8 +1,8 @@
 package app.fuchsia.testing;
 
 import app.fuchsia.identity.Role;
-import app.fuchsia.identity.User;
-import app.fuchsia.identity.UserRepository;
+import app.fuchsia.identity.domain.User;
+import app.fuchsia.identity.domain.UserRepository;
 import app.fuchsia.shared.id.IdGenerator;
 import java.time.Clock;
 import org.springframework.jdbc.core.simple.JdbcClient;

@@ -1,6 +1,6 @@
 package app.fuchsia.identity.infra;
 
-import app.fuchsia.identity.PasswordAuthenticator;
+import app.fuchsia.identity.domain.PasswordAuthenticator;
 import java.time.Clock;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Qualifier;

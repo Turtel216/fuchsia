@@ -2,8 +2,8 @@ package app.fuchsia.identity.infra;
 
 import static java.nio.charset.StandardCharsets.UTF_8;
 
-import app.fuchsia.identity.PasswordPolicy;
-import app.fuchsia.identity.SetupToken;
+import app.fuchsia.identity.domain.PasswordPolicy;
+import app.fuchsia.identity.domain.SetupToken;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;

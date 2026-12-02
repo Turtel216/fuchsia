@@ -1,5 +1,6 @@
-package app.fuchsia.identity;
+package app.fuchsia.identity.domain;
 
+import app.fuchsia.identity.AuthenticatedUser;
 import java.util.Optional;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;

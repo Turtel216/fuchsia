@@ -1,6 +1,6 @@
 package app.fuchsia.identity.infra;
 
-import app.fuchsia.identity.PasswordAuthenticator;
+import app.fuchsia.identity.domain.PasswordAuthenticator;
 import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;

@@ -1,5 +1,6 @@
-package app.fuchsia.identity;
+package app.fuchsia.identity.domain;
 
+import app.fuchsia.identity.Role;
 import java.util.Optional;
 import java.util.UUID;
 import org.springframework.data.jdbc.repository.query.Query;

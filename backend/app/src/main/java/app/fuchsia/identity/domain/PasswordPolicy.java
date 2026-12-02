@@ -1,4 +1,4 @@
-package app.fuchsia.identity;
+package app.fuchsia.identity.domain;
 
 import static java.util.stream.Collectors.toUnmodifiableSet;
 

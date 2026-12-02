@@ -2,8 +2,7 @@ package app.fuchsia.identity.domain;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import app.fuchsia.identity.PasswordPolicy;
-import app.fuchsia.identity.PasswordPolicy.Violation;
+import app.fuchsia.identity.domain.PasswordPolicy.Violation;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;

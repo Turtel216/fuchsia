@@ -5,6 +5,8 @@ info:
 servers:
 - url: /
 tags:
+- description: First-run creation of the owner account
+  name: Setup
 - description: Signing in and out with a server-side session
   name: Authentication
 paths:
@@ -63,6 +65,53 @@ paths:
       summary: Get the signed-in user
       tags:
       - Authentication
+  /api/v1/setup:
+    post:
+      description: Needs the one-time setup token that the API prints to its log while
+        the install has no owner. Works exactly once per install.
+      operationId: completeSetup
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SetupRequest"
+        required: true
+      responses:
+        "201":
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/UserResponse"
+          description: The owner account exists and this browser is signed in
+        "400":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: "A field is invalid, the setup token is wrong, or the password\
+            \ is too weak"
+        "409":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Setup has already been completed
+      summary: Create the owner account and sign in as the owner
+      tags:
+      - Setup
+  /api/v1/setup/status:
+    get:
+      operationId: status
+      responses:
+        "200":
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/SetupStatusResponse"
+          description: OK
+      summary: Tell whether the install still needs its owner account
+      tags:
+      - Setup
 components:
   schemas:
     FieldViolation:
@@ -106,6 +155,28 @@ components:
         type:
           type: string
           format: uri
+    SetupRequest:
+      type: object
+      properties:
+        password:
+          type: string
+          minLength: 1
+        setupToken:
+          type: string
+          minLength: 1
+        username:
+          type: string
+          minLength: 1
+          pattern: "^[A-Za-z0-9][A-Za-z0-9._-]{2,31}$"
+      required:
+      - password
+      - setupToken
+      - username
+    SetupStatusResponse:
+      type: object
+      properties:
+        required:
+          type: boolean
     UserResponse:
       type: object
       properties:
